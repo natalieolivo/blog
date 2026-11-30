@@ -16,25 +16,9 @@ theme = "nomad-tech"
     weight = 1
 
     [[languages.en.menu.main]]
-      name = "Teaching Statement"
-      url = "/teaching/"
-      weight = 1
-    [[languages.en.menu.main]]
-      name = "AI Curriculum"
-      url = "/curriculum/"
-      weight = 2
-    [[languages.en.menu.main]]
       name = "About"
       url = "/about/"
-      weight = 3
-    [[languages.en.menu.main]]
-      name = "Composings"
-      url = "/Composings"
-      weight = 4
-    [[languages.en.menu.main]]
-      name = "Travel"
-      url = "/travel/"
-      weight = 5
+      weight = 1
 
   [languages.es]
     languageCode = "es-US"
@@ -42,25 +26,9 @@ theme = "nomad-tech"
     weight = 2
 
     [[languages.es.menu.main]]
-      name = "Declaración Docente"
-      url = "/teaching/"
-      weight = 1
-    [[languages.es.menu.main]]
-      name = "Currículo de IA"
-      url = "/curriculum/"
-      weight = 2
-    [[languages.es.menu.main]]
       name = "Sobre Mí"
       url = "/about/"
-      weight = 3
-    [[languages.es.menu.main]]
-      name = "Composiciones"
-      url = "/Composings"
-      weight = 4
-    [[languages.es.menu.main]]
-      name = "Viajes"
-      url = "/travel/"
-      weight = 5
+      weight = 1
 
 [params]
   author = "Nat"
@@ -87,47 +55,6 @@ theme = "nomad-tech"
     description = "Tech thoughts and daily updates"
     url = "https://x.com/m03315_"
     button_text = "Follow Me"
-
-  # Portfolio Items
-  [[params.portfolio]]
-    title = "Digital Nomad Community App"
-    type = "Mobile Application"
-    icon = "📱"
-    description = "A comprehensive platform for nomads to connect and collaborate"
-    tags = ["React Native", "Node.js", "MongoDB"]
-    project_url = "/projects/nomad-app/"
-
-  [[params.portfolio]]
-    title = "Another Project"
-    type = "Web Application"
-    icon = "🌐"
-    description = "Web application description"
-    tags = ["React", "Vue.js"]
-
-  # Travel Timeline
-  [[params.travels]]
-    city = "Bangkok"
-    country = "Thailand"
-    flag = "🇹🇭"
-    period = "2024.01 - 2024.03"
-    description = "Started my nomad journey in the vibrant capital of Thailand"
-    highlights = ["Co-working spaces", "Street food", "Tech meetups"]
-
-  [[params.travels]]
-    city = "Chiang Mai"
-    country = "Thailand"
-    flag = "🇹🇭"
-    period = "2024.04 - 2024.06"
-    description = "Digital nomad hub with amazing community and low cost of living"
-    highlights = ["Nomad Summit", "Temples", "Mountain views"]
-
-  [[params.travels]]
-    city = "Bali"
-    country = "Indonesia"
-    flag = "🇮🇩"
-    period = "2024.07 - Present"
-    description = "Current base with perfect blend of work and surf lifestyle"
-    highlights = ["Surfing", "Rice terraces", "Startup scene"]
 
   # Contact Information
   [[params.contact]]

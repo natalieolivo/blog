@@ -283,7 +283,7 @@ section {
 }
 
 // Grids
-.social-grid, .blog-posts, .portfolio-grid {
+.social-grid, .blog-posts {
   display: grid;
   gap: 2rem;
   margin: 2rem 0;
@@ -297,12 +297,8 @@ section {
   grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
 }
 
-.portfolio-grid {
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-
 // Cards
-.social-card, .blog-post, .portfolio-item {
+.social-card, .blog-post {
   background: var(--glass-bg);
   border-radius: 15px;
   padding: 2rem;
@@ -361,28 +357,6 @@ section {
   color: var(--text-secondary);
   font-size: 0.9rem;
   margin-bottom: 1rem;
-}
-
-.portfolio-item {
-  overflow: hidden;
-  
-  &:hover {
-    transform: scale(1.02);
-  }
-}
-
-.portfolio-image {
-  height: 200px;
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--on-gradient);
-  font-size: 1.2rem;
-}
-
-.portfolio-content {
-  padding: 1.5rem;
 }
 
 // Category buttons
@@ -586,13 +560,10 @@ section {
     align-items: center;
   }
   
-  .social-grid, .blog-posts, .portfolio-grid {
+  .social-grid, .blog-posts {
     grid-template-columns: 1fr;
   }
 }
-
-// Teaching page styles
-@import 'teaching';
 
 // About page styles
 @import 'about';
