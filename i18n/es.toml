@@ -4,8 +4,6 @@ other = "Inicio"
 other = "Redes Sociales"
 [blog]
 other = "Blog"
-[portfolio]
-other = "Currículo de IA"
 [contact]
 other = "Contacto"
 [latest_blog]
@@ -24,8 +22,6 @@ other = "enero 2006"
 other = "2 de enero de 2006"
 [about]
 other = "Sobre Mí"
-[travel]
-other = "Viajes"
 [hero_greeting]
 other = "Hola, soy"
 [follow_social]
@@ -34,10 +30,6 @@ other = "Sígueme en Redes Sociales"
 other = "Saber Más"
 [social_description]
 other = "Compartiendo ideas y experiencias en diferentes plataformas"
-[portfolio_title]
-other = "Portfolio"
-[view_details]
-other = "Ver Detalles"
 [posts_count]
 other = "artículos"
 [all_categories]
