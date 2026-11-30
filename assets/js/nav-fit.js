@@ -1,14 +1,14 @@
 // Shows the inline links when they fit on one line, otherwise the menu button.
 // Runs inline right after the header so the first paint is already correct.
 (function () {
-  var nav = document.querySelector('nav');
-  var row = nav.querySelector('.nav-container');
-  var brand = nav.querySelector('.site-header');
-  var list = nav.querySelector('.nav-links');
-  var actions = nav.querySelector('.nav-actions');
-  var toggle = nav.querySelector('.theme-toggle');
-  var button = nav.querySelector('.mobile-menu-btn');
-  var label = button.getAttribute('aria-label');
+  const nav = document.querySelector('nav');
+  const row = nav.querySelector('.nav-container');
+  const brand = nav.querySelector('.site-header');
+  const list = nav.querySelector('.nav-links');
+  const actions = nav.querySelector('.nav-actions');
+  const toggle = nav.querySelector('.theme-toggle');
+  const button = nav.querySelector('.mobile-menu-btn');
+  const label = button.getAttribute('aria-label');
 
   function close() {
     list.classList.remove('active');
@@ -21,16 +21,16 @@
   }
 
   function update() {
-    var focused = document.activeElement;
-    var was = nav.classList.contains('nav-collapsed');
+    const focused = document.activeElement;
+    const wasCollapsed = nav.classList.contains('nav-collapsed');
 
     nav.classList.remove('nav-collapsed');
-    var gap = parseFloat(getComputedStyle(row).columnGap) || 0;
-    var collapsed = width(brand) + width(list) + width(toggle) + 2 * gap > width(row);
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    const collapsed = width(brand) + width(list) + width(toggle) + 2 * gap > width(row);
     nav.classList.toggle('nav-collapsed', collapsed);
-    if (collapsed === was) return;
+    if (collapsed === wasCollapsed) return;
 
-    var inList = list.contains(focused);
+    const inList = list.contains(focused);
     close();
     // Keeps tab order matching what is on screen: the open menu follows its button.
     row.insertBefore(list, collapsed ? null : actions);
@@ -44,7 +44,7 @@
 
   window.addEventListener('resize', update);
   if (window.ResizeObserver) {
-    var observer = new ResizeObserver(function () { requestAnimationFrame(update); });
+    const observer = new ResizeObserver(function () { requestAnimationFrame(update); });
     observer.observe(row);
     observer.observe(brand);
   }
