@@ -87,6 +87,9 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  // macOS otherwise thickens glyphs, so text looks heavier than its weight.
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
   color: var(--text-primary);
   line-height: 1.6;
@@ -107,14 +110,51 @@ nav {
   background: var(--nav-bg);
   backdrop-filter: blur(10px);
   z-index: 1000;
-  padding: 1rem 0;
   border-bottom: none;
+
+  .container {
+    // The rem term gives the links room to fit with a larger default font.
+    max-width: unquote('max(1440px, 90rem)');
+    padding: 0 clamp(20px, calc(25vw - 220px), 140px);
+  }
+
+  // Without the fit script the links wrap, so the header cannot stay fixed.
+  &:not(.nav-ready) {
+    position: static;
+
+    ~ main {
+      margin-top: 0;
+
+      // Page wrappers add a top margin to clear the fixed header, some inline.
+      > * {
+        margin-top: 0 !important;
+      }
+    }
+  }
 }
 
 .nav-container {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
+  column-gap: 24px;
+  min-height: 70px;
+}
+
+.site-header {
+  display: flex;
+  flex: none;
+}
+
+.site-title {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.5833; // 38px at the default size
+  letter-spacing: 0.15em;
+  color: var(--text-primary);
+  text-decoration: none;
+  text-transform: uppercase;
 }
 
 .logo {
@@ -129,8 +169,12 @@ nav {
 
 .nav-links {
   display: flex;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  margin-left: auto;
   list-style: none;
+  line-height: 1.625;
+  white-space: nowrap;
   
   a {
     color: var(--text-primary);
@@ -157,6 +201,20 @@ nav {
     &:hover::after, &:focus::after {
       width: 100%;
     }
+
+    &[aria-current='page'] {
+      color: var(--primary-color);
+
+      &::after {
+        width: 100%;
+      }
+
+      // Hover and focus look like the current state, so focus needs its own cue.
+      &:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 8px;
+      }
+    }
   }
 }
 
@@ -165,10 +223,18 @@ nav {
   background: none;
   border: none;
   color: var(--text-primary);
-  font-size: 1.5rem;
   cursor: pointer;
-  padding: 0.5rem;
+  padding: unquote('min(0.5rem, 2.5vw)');
   border-radius: 4px;
+
+  svg {
+    display: block;
+    width: unquote('min(1.25rem, 6.5vw)');
+    height: unquote('min(1.25rem, 6.5vw)');
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+  }
   
   &:focus {
     outline: 2px solid var(--primary-color);
@@ -185,33 +251,69 @@ section {
   position: relative;
 }
 
-// Hero section
-.hero {
+// The home page fills one screen, and grows when its content needs more.
+body.home {
   display: flex;
-  justify-content: center;
-  text-align: center;
-  background: radial-gradient(circle at 50% 50%, var(--tint) 0%, transparent 50%);
-  
-  h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    margin-bottom: 1rem;
-    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--accent-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: glow 2s ease-in-out infinite alternate;
-  }
-  
-  p {
-    font-size: clamp(1rem, 2vw, 1.3rem);
-    margin-bottom: 2rem;
-    opacity: 0.9;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  main {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
   }
 }
 
-@keyframes glow {
-  from { filter: brightness(1); }
-  to { filter: brightness(1.2); }
+// Home hero
+// Not named .hero: the theme's swipe handler hides any .hero element.
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 0 auto;
+  min-height: 0;
+  padding: 80px 20px 32px;
+  background: radial-gradient(circle at 50% 50%, var(--tint) 0%, transparent 50%);
+}
+
+.home-intro {
+  max-width: 100%;
+  font-family: 'Intel One Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+
+  span {
+    display: block;
+  }
+}
+
+.home-headline {
+  color: var(--primary-color);
+  font-size: unquote('clamp(min(1.125rem, 7vw), 7vw, 1.5rem)');
+  font-weight: inherit;
+  line-height: 1.375;
+  text-transform: uppercase;
+}
+
+.home-summary {
+  margin-top: 29px;
+  font-size: 0.75rem;
+  line-height: 1.4167; // 17px at the default size
+}
+
+.home-hero .cta-buttons {
+  margin-top: 35px;
+
+  .btn {
+    padding: 12px 30px;
+    border: 2px solid var(--primary-color);
+    line-height: 1.625;
+  }
+}
+
+// The theme script parks this link 40px above the viewport, so it must not be taller.
+.skip-link {
+  line-height: 24px;
 }
 
 // Buttons
@@ -388,36 +490,13 @@ section {
   margin-right: 5px;
 }
 
-// Language switcher
-.lang-switcher {
-  display: flex;
-  gap: 10px;
-}
-
-.lang-link {
-  color: var(--text-secondary);
-  text-decoration: none;
-  padding: 5px 10px;
-  border-radius: 15px;
-  transition: var(--transition);
-  font-size: 0.9rem;
-  
-  &:focus {
-    outline: 2px solid var(--primary-color);
-  }
-  
-  &.active, &:hover {
-    color: var(--primary-color);
-    background: var(--tint);
-  }
-}
-
 // Footer
 .site-footer {
   background: var(--footer-bg);
-  padding: 2rem 0;
+  padding: 33px 0 32px;
   margin-top: 4rem;
   text-align: center;
+  line-height: 1.625;
   border-top: 1px solid var(--border-subtle);
 
   p {
@@ -427,18 +506,21 @@ section {
 }
 
 // Theme toggle
+// The extra basis sets the links in from the toggle on wide screens and
+// shrinks away when space is tight.
 .nav-actions {
   display: flex;
+  flex: 0 1 unquote('clamp(36px, 25vw - 213px, 147px)');
+  justify-content: flex-end;
   align-items: center;
-  gap: 10px;
 }
 
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: unquote('min(2.25rem, 12vw)');
+  height: unquote('min(2.25rem, 12vw)');
   padding: 0;
   background: transparent;
   color: var(--text-primary);
@@ -448,8 +530,8 @@ section {
   transition: var(--transition);
 
   svg {
-    width: 1.15rem;
-    height: 1.15rem;
+    width: unquote('min(1.15rem, 6vw)');
+    height: unquote('min(1.15rem, 6vw)');
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
@@ -515,44 +597,71 @@ section {
   100% { transform: translateY(0vh) scale(0); }
 }
 
-// Mobile styles
-@media (max-width: 768px) {
+// Header when the links do not fit on one line (class set by nav-fit.js)
+.nav-ready {
+  .nav-container,
+  .nav-links {
+    flex-wrap: nowrap;
+  }
+
+  .nav-links {
+    flex: none;
+  }
+}
+
+.nav-collapsed {
+  .nav-container {
+    column-gap: 0.5rem;
+  }
+
+  .nav-actions {
+    flex: none;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
   .nav-links {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
     width: 100%;
+    max-height: calc(100vh - 100%);
+    overflow-y: auto;
     background: var(--nav-mobile-bg);
     flex-direction: column;
     padding: 1rem 0;
     gap: 0;
-    
+
     &.active {
       display: flex;
     }
-    
+
     li {
       padding: 0.5rem 2rem;
     }
   }
-  
-  .nav-actions {
-    gap: 6px;
-  }
+}
 
-  nav .site-title {
-    font-size: 0.95rem;
+// Mobile styles
+@media (max-width: 768px) {
+  .nav-collapsed .site-title {
+    font-size: unquote('min(0.95rem, 4.75vw)');
+    line-height: 2.5; // 38px at the default size
     letter-spacing: 0.04em;
     white-space: nowrap;
   }
 
   .nav-container {
-    gap: 0.5rem;
+    min-height: 77px;
   }
 
-  .mobile-menu-btn {
-    display: block;
+  .home-hero .cta-buttons {
+    margin-top: 55px;
   }
   
   .cta-buttons {
@@ -563,6 +672,13 @@ section {
   .social-grid, .blog-posts {
     grid-template-columns: 1fr;
   }
+}
+
+// Short pages: keep the footer at the bottom of the viewport.
+// 236px is the header offset plus the footer and its margin.
+.about-container.placeholder-page {
+  align-items: flex-start;
+  min-height: calc(100vh - 236px);
 }
 
 // About page styles
