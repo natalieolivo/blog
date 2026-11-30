@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="about-container placeholder-page">
+    <article class="about-content">
+        <div class="terminal-header">
+            <div class="terminal-buttons" aria-hidden="true">
+                <span class="btn-close"></span>
+                <span class="btn-minimize"></span>
+                <span class="btn-maximize"></span>
+            </div>
+        </div>
+        <div class="terminal-body">
+            <div class="content">
+                <h1>{{ .Title }}</h1>
+                <p>{{ i18n "coming_soon" }}</p>
+            </div>
+        </div>
+    </article>
+</div>
+{{ end }}

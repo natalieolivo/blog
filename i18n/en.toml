@@ -1,2 +1,26 @@
 [dark_mode]
 other = "Dark mode"
+
+[home_headline]
+other = """
+I create
+production AI
+design systems and
+mobile apps
+and teach engineers
+to ship them."""
+
+[home_summary]
+other = """
+Since 2018 I have led software
+engineering teams to scale and ship
+front end systems."""
+
+[latest_work]
+other = "Latest Work"
+
+[for_recruiters]
+other = "For Recruiters"
+
+[coming_soon]
+other = "Coming soon."

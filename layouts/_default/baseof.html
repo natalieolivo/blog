@@ -18,7 +18,7 @@
     {{ partial "analytics.html" . }}
     {{ end }}
 </head>
-<body>
+<body{{ if .IsHome }} class="home"{{ end }}>
     <!-- <div class="particles" id="particles"></div> -->
     {{ partial "header.html" . }}
     <main id="main" role="main">

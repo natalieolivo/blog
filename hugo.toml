@@ -20,15 +20,30 @@ theme = "nomad-tech"
       url = "/about/"
       weight = 1
 
-  [languages.es]
-    languageCode = "es-US"
-    title = "Natalie Olivo - Nómada Digital | Tech | Vida"
-    weight = 2
+    [[languages.en.menu.main]]
+      name = "Apps"
+      url = "/apps/"
+      weight = 2
 
-    [[languages.es.menu.main]]
-      name = "Sobre Mí"
-      url = "/about/"
-      weight = 1
+    [[languages.en.menu.main]]
+      name = "My Strategy"
+      url = "/my-strategy/"
+      weight = 3
+
+    [[languages.en.menu.main]]
+      name = "Writing"
+      url = "/writing/"
+      weight = 4
+
+    [[languages.en.menu.main]]
+      name = "Resume"
+      url = "/resume/"
+      weight = 5
+
+    [[languages.en.menu.main]]
+      name = "Contact"
+      url = "/contact/"
+      weight = 6
 
 [params]
   author = "Nat"
@@ -61,13 +76,3 @@ theme = "nomad-tech"
     icon = "📧"
     name = "email"
     value = "me@m03315.top"
-  
-  [[params.contact]]
-    icon = "💬"
-    name = "wechat"
-    value = "m03315_"
-  
-  [[params.contact]]
-    icon = "🐦"
-    name = "twitter"
-    value = "@m03315_"

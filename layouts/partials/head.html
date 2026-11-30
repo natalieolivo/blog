@@ -1,7 +1,7 @@
 {{ $scss := resources.Get "scss/main.scss" }}
 {{ $css := $scss | css.Sass | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono:wght@600&family=Orbitron:wght@600&display=swap" rel="stylesheet">
 
 {{ $js := resources.Get "js/main.js" }}
 {{ $jsMin := $js | resources.Minify | resources.Fingerprint }}
