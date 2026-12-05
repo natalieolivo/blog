@@ -24,3 +24,21 @@ other = "For Recruiters"
 
 [coming_soon]
 other = "Coming soon."
+
+[footer_contact]
+other = "Contact"
+
+[footer_hiring]
+other = "Hiring"
+
+[footer_roles]
+other = "Roles"
+
+[footer_resume]
+other = "Resume"
+
+[footer_design_engineer]
+other = "Design Engineer"
+
+[opens_new_tab]
+other = "(opens in a new tab)"

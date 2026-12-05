@@ -18,7 +18,7 @@
     {{ partial "analytics.html" . }}
     {{ end }}
 </head>
-<body{{ if .IsHome }} class="home"{{ end }}>
+<body{{ if .IsHome }} class="home"{{ else if eq .Layout "placeholder" }} class="placeholder"{{ end }}>
     <!-- <div class="particles" id="particles"></div> -->
     {{ partial "header.html" . }}
     <main id="main" role="main">

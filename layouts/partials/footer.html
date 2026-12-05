@@ -1,6 +1,27 @@
 <footer class="site-footer">
     <div class="container">
-        <p>
+        <div class="footer-groups">
+            <nav class="footer-nav footer-group" aria-label="{{ i18n "footer_contact" }}">
+                <h2 class="footer-heading">{{ i18n "footer_contact" }}</h2>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/natalieolivo/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> {{ i18n "opens_new_tab" }}</span></a></li>
+                    <li><a href="https://github.com/natalieolivo" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> {{ i18n "opens_new_tab" }}</span></a></li>
+                </ul>
+            </nav>
+            <div class="footer-group">
+                <h2 class="footer-heading">{{ i18n "footer_hiring" }}</h2>
+                <ul>
+                    <li>{{ i18n "footer_resume" }}</li>
+                </ul>
+            </div>
+            <div class="footer-group">
+                <h2 class="footer-heading">{{ i18n "footer_roles" }}</h2>
+                <ul>
+                    <li>{{ i18n "footer_design_engineer" }}</li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer-copy">
             Copyright © {{ now.Year }}
         </p>
     </div>
