@@ -103,7 +103,8 @@ body {
 }
 
 // Navigation
-nav {
+// :where() skips the footer nav without raising specificity.
+nav:where(:not(.footer-nav)) {
   position: fixed;
   top: 0;
   width: 100%;
@@ -490,6 +491,28 @@ body.home {
   margin-right: 5px;
 }
 
+// Placeholder pages: keep the footer at the bottom of short pages.
+body.placeholder {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  main {
+    flex: 1 0 auto;
+  }
+
+  // As a flex item, main no longer collapses margins with its child, so the
+  // child only adds what exceeds main's 80px header offset.
+  .placeholder-page {
+    margin-top: unquote('max(0px, 5rem - 80px)');
+
+    @media (max-width: 768px) {
+      margin-top: unquote('max(0px, 4rem - 80px)');
+    }
+  }
+}
+
 // Footer
 .site-footer {
   background: var(--footer-bg);
@@ -503,6 +526,67 @@ body.home {
     color: var(--text-muted);
     margin: 0;
   }
+
+  .footer-groups {
+    display: flex;
+    justify-content: center;
+    gap: 2rem 4rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      text-align: center;
+    }
+  }
+
+  .footer-heading {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    color: var(--text-muted);
+  }
+
+  a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 // Theme toggle
@@ -672,13 +756,6 @@ body.home {
   .social-grid, .blog-posts {
     grid-template-columns: 1fr;
   }
-}
-
-// Short pages: keep the footer at the bottom of the viewport.
-// 236px is the header offset plus the footer and its margin.
-.about-container.placeholder-page {
-  align-items: flex-start;
-  min-height: calc(100vh - 236px);
 }
 
 // About page styles
