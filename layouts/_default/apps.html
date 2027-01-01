@@ -1,0 +1,53 @@
+{{ define "main" }}
+<div class="about-container apps-page">
+    <article class="about-content">
+        <div class="terminal-header">
+            <div class="terminal-buttons" aria-hidden="true">
+                <span class="btn-close"></span>
+                <span class="btn-minimize"></span>
+                <span class="btn-maximize"></span>
+            </div>
+        </div>
+        <div class="terminal-body">
+            <div class="content">
+                <h1>{{ .Title }}</h1>
+                <p class="app-intro">{{ .Params.description }}</p>
+                {{ range .Params.apps }}
+                {{ $name := .name }}
+                <section class="app-block" aria-labelledby="app-{{ $name | urlize }}">
+                    <h2 id="app-{{ $name | urlize }}">{{ $name }}</h2>
+                    <div class="app-columns">
+                        {{ with .impactFigure }}
+                        <dl class="app-column app-figure">
+                            <div><dt>{{ i18n "apps_impact_figure" }}</dt><dd>{{ . }}</dd></div>
+                        </dl>
+                        {{ end }}
+                        {{ if or .impact .summary .lastUpdated .proof }}
+                        <dl class="app-column">
+                            {{ with .impact }}<div><dt>{{ i18n "apps_impact" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+                            {{ with .summary }}<div><dt>{{ i18n "apps_summary" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+                            {{ with .lastUpdated }}<div class="app-meta"><dt>{{ i18n "apps_last_updated" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+                            {{ with .proof }}<div class="app-meta"><dt>{{ i18n "apps_proof" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+                        </dl>
+                        {{ end }}
+                        {{ if or .deepDive .repo }}
+                        <dl class="app-column">
+                            <div>
+                                <dt>{{ i18n "apps_links" }}</dt>
+                                <dd>
+                                    <ul class="app-links">
+                                        {{ with .deepDive }}<li><a href="{{ . }}">{{ i18n "apps_deep_dive" }}<span class="visually-hidden">: {{ $name }}</span></a></li>{{ end }}
+                                        {{ with .repo }}<li><a href="{{ . }}" target="_blank" rel="noopener">{{ i18n "apps_repo" }}<span class="visually-hidden">: {{ $name }} {{ i18n "opens_new_tab" }}</span></a></li>{{ end }}
+                                    </ul>
+                                </dd>
+                            </div>
+                        </dl>
+                        {{ end }}
+                    </div>
+                </section>
+                {{ end }}
+            </div>
+        </div>
+    </article>
+</div>
+{{ end }}

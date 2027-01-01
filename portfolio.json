@@ -1,0 +1,177 @@
+{
+  "_about": "Master record for your job search. Lives in your portfolio repo next to brag/ and case-studies/. GitHub, your resume and LinkedIn are built from this file and checked against it with scripts/sync_check.py. Keep it public-safe: no client names under NDA, no private links.",
+  "profile": {
+    "name": "Natalie K Olivo",
+    "headline": "Design Engineer [ask: confirm headline wording]",
+    "target_role": "Design Engineer",
+    "onet_code": "15-1252.00",
+    "summary": "[ask: 2-3 sentences in your own words. What you build, for whom, strongest proof. Draft from the resume: 15+ years building front end systems for high-traffic consumer products (Insider, Better, NYT), now building UI-focused AI tools in Next.js, TypeScript and the Claude API.]",
+    "location": "Queens, NY (remote)"
+  },
+  "links": {
+    "site": "https://natalieolivo.tech",
+    "github": "https://github.com/natalieolivo",
+    "linkedin": "https://www.linkedin.com/in/natalieolivo"
+  },
+  "experience": [
+    {
+      "title": "Engineering Manager",
+      "org": "The New York Times",
+      "start": "2023-12",
+      "end": "present",
+      "highlights": [
+        "Guided technical architecture of the subscription paywall and registration/login flow across the web experience through design review, PR review and pairing with the product trio",
+        "Directed ~12 experiments per quarter across two teams (10 engineers) using Statsig funnel analysis",
+        "Shipped a web-based 'download the app' registration wall (+200% app conversion, +15% web starts)",
+        "Shipped international express checkout with Apple Pay/Google Pay (+6% completed checkouts)",
+        "Drove adoption of Claude Code and Cursor across both teams through hands-on pairing; team built a shared prompt/skill repo that sped up experiment setup and rollout",
+        "Replaced inconsistent JIRA ticketing with automated workflows, cutting overhead and improving cycle time"
+      ]
+    },
+    {
+      "title": "Engineering Manager",
+      "org": "Better.com",
+      "start": "2020-09",
+      "end": "2022-06",
+      "highlights": [
+        "Managed Acquisition and Activation teams (4-10 engineers), fully remote and async, on core revenue-generating projects during the pre-IPO phase",
+        "Owned front-end architecture for the borrower-facing application in a regulated lending environment, plus observability, monitoring and security for a front end reaching nearly 1M monthly users",
+        "Led the Next.js version migration and scaled key conversion features; maintained React and Next.js libraries to strengthen SEO and performance",
+        "Drove SEO and Core Web Vitals recovery on the main funnel and landing pages after the 2021 Google algorithm update",
+        "Enabled Lighthouse builds and Datadog RUM to track performance as a core KPI, a 15% increase over Q1-Q2 2021"
+      ]
+    },
+    {
+      "title": "Senior Front End Engineer",
+      "org": "Better.com",
+      "start": "2020-03",
+      "end": "2020-09",
+      "highlights": []
+    },
+    {
+      "title": "Self-Directed Software Engineer",
+      "org": "Recurse Center",
+      "start": "2019-10",
+      "end": "2020-03",
+      "highlights": [
+        "Built a speech-to-text web app that looked up images through an image API from voice commands",
+        "Studied REST vs GraphQL in depth and migrated an account page's REST API calls to GraphQL"
+      ]
+    },
+    {
+      "title": "Engineering Manager",
+      "org": "Flatiron School",
+      "start": "2019-01",
+      "end": "2019-10",
+      "highlights": [
+        "Led the team building the in-browser IDE students used for coursework; partnered with curriculum to keep engineering aligned with instructor needs"
+      ]
+    },
+    {
+      "title": "Engineering Manager",
+      "org": "Business Insider",
+      "start": "2018-10",
+      "end": "2019-01",
+      "highlights": [
+        "Managed the team building CMS features, article layouts, embed tooling and scheduled publishing for editors and reporters",
+        "Partnered with a senior product owner on a new post image layout, including editing tools and display layouts"
+      ]
+    },
+    {
+      "title": "Lead Front End Engineer",
+      "org": "Business Insider",
+      "start": "2016-10",
+      "end": "2018-10",
+      "highlights": [
+        "Led engineers migrating the front-end platform for businessinsider.com and thisisinsider.com, including the 2016 move off a legacy Angular codebase to React that cut onboarding time for new engineers",
+        "Authored core front-end components, ad integration and post templates, a 15% improvement in page load and web performance",
+        "Built a library to render programmatic display, text and native ads across the news web app",
+        "Established the component library and performance budget process used across platform teams; mentored two engineers who later became senior",
+        "Raised unit test coverage of key front-end functionality from 0% to 54% during the businessinsider.com re-platform"
+      ]
+    },
+    {
+      "title": "Senior Frontend Engineer",
+      "org": "Business Insider",
+      "start": "2015-05",
+      "end": "2016-10",
+      "highlights": []
+    },
+    {
+      "title": "Front End Engineer",
+      "org": "The Daily Beast",
+      "start": "2013-08",
+      "end": "2015-05",
+      "highlights": []
+    },
+    {
+      "title": "Front End Engineer",
+      "org": "Barnes & Noble",
+      "start": "2009-11",
+      "end": "2013-08",
+      "highlights": []
+    }
+  ],
+  "education": [
+    {
+      "school": "Georgia Institute of Technology",
+      "degree": "M.S. Computer Science",
+      "focus": "Artificial Intelligence",
+      "start": "2027",
+      "end": "2028 (expected)"
+    },
+    {
+      "school": "St. John's University",
+      "degree": "B.S. Computer Science",
+      "start": "2000-09",
+      "end": "2004-05"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "title-generator",
+      "one_liner": "Generates titles with the Claude API, built in Next.js and TypeScript and deployed on Vercel",
+      "url": "https://title-generator-client.vercel.app/",
+      "repo": "https://github.com/natalieolivo/title-generator-client",
+      "depth": 2,
+      "skills": [
+        "Next.js",
+        "TypeScript",
+        "Claude API",
+        "Mantine",
+        "Vercel"
+      ],
+      "evidence": [
+        "[ask: tests, CI, evals, ADRs, screenshots]"
+      ],
+      "case_study": "case-studies/title-generator.md"
+    },
+    {
+      "name": "natalieolivo-blog",
+      "one_liner": "Hugo site with light/dark theming (CSS variables, prefers-color-scheme, no flash of wrong theme) and English/Spanish labels",
+      "url": "https://natalieolivo.tech",
+      "repo": "https://github.com/natalieolivo/blog",
+      "depth": 2,
+      "skills": [
+        "Hugo",
+        "CSS",
+        "Accessibility",
+        "i18n"
+      ],
+      "evidence": [
+        "brag/entries/2026-11-11.md (light/dark theming, PR #5)"
+      ],
+      "case_study": "case-studies/natalieolivo-blog.md"
+    }
+  ],
+  "brag": {
+    "entries": "brag/entries",
+    "inbox": "brag/inbox",
+    "_note": "Friday Setup writes raw pulls to brag/inbox (git-ignored). Curated, public-safe entries are promoted to brag/entries and can be published as a Shipped log on your site."
+  },
+  "_depth_ladder": "1 local | 2 deployed | 3 engineered (tests, CI, evals, ADRs, observability) | 4 used (real users, measured outcome)",
+  "_open_questions": [
+    "Dates from the user's account, not LinkedIn: Insider Senior FE to 2016-10, Lead 2016-10 to 2018-10, EM from 2018-10 (LinkedIn shows EM from 2018-01). Better Senior FE 2020-03 to ~2020-09, EM from ~2020-09 (LinkedIn shows 2020-10 and an overlap). Confirm months, then fix LinkedIn to match.",
+    "Recurse projects: is any code public? A link would let GraphQL and the speech app count as proof."
+  ]
+}

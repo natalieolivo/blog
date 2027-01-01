@@ -3,76 +3,76 @@ defaultContentLanguage = "en"
 theme = "nomad-tech"
 
 [pagination]
-  pagerSize = 6
+pagerSize = 6
 
 [taxonomies]
-  category = "categories"
-  tag = "tags"
+category = "categories"
+tag = "tags"
 
 [languages]
-  [languages.en]
-    languageCode = "en-US"
-    title = "Natalie Olivo - AI Technologist, Teacher, Composer"
-    weight = 1
+[languages.en]
+languageCode = "en-US"
+title = "Natalie Olivo - AI Technologist, Teacher, Composer"
+weight = 1
 
-    [[languages.en.menu.main]]
-      name = "About"
-      url = "/about/"
-      weight = 1
+[[languages.en.menu.main]]
+name = "About"
+url = "/about/"
+weight = 1
 
-    [[languages.en.menu.main]]
-      name = "Apps"
-      url = "/apps/"
-      weight = 2
+[[languages.en.menu.main]]
+name = "Apps"
+url = "/apps/"
+weight = 2
 
-    [[languages.en.menu.main]]
-      name = "My Strategy"
-      url = "/my-strategy/"
-      weight = 3
+[[languages.en.menu.main]]
+name = "My Strategy"
+url = "/my-strategy/"
+weight = 3
 
-    [[languages.en.menu.main]]
-      name = "Writing"
-      url = "/writing/"
-      weight = 4
+[[languages.en.menu.main]]
+name = "Writing"
+url = "/writing/"
+weight = 4
 
-    [[languages.en.menu.main]]
-      name = "Resume"
-      url = "/resume/"
-      weight = 5
+[[languages.en.menu.main]]
+name = "Resume"
+url = "/resume/"
+weight = 5
 
-    [[languages.en.menu.main]]
-      name = "Contact"
-      url = "/contact/"
-      weight = 6
+[[languages.en.menu.main]]
+name = "Contact"
+url = "/contact/"
+weight = 6
 
 [params]
-  author = "Nat"
-  logo = "RHYTHM TECH"
-  subtitle = "AI Technologist, Teacher, Composer"
-  description = "Teaching philosophy, curriculum, code projects"
+author = "Nat"
+logo = "RHYTHM TECH"
+subtitle = "AI Technologist, Teacher, Composer"
+description = "Teaching philosophy, curriculum, code projects"
 
-  # Analytics (optional)
-  googleAnalytics = "G-2310RJEC91"
+# Analytics (optional)
+googleAnalytics = "G-2310RJEC91"
 
-  # Social Media Links
-  [[params.social]]
-    name = "YouTube"
-    class = "youtube"
-    icon = "📺"
-    description = "Tech reviews and nomad vlogs"
-    url = "https://www.youtube.com/@GP_ARC"
-    button_text = "Visit Channel"
+# Social Media Links
+[[params.social]]
+name = "YouTube"
+class = "youtube"
+icon = "📺"
+description = "Tech reviews and nomad vlogs"
+url = "https://www.youtube.com/@GP_ARC"
+button_text = "Visit Channel"
 
-  [[params.social]]
-    name = "Twitter"
-    class = "wechat"
-    icon = "🐦"
-    description = "Tech thoughts and daily updates"
-    url = "https://x.com/m03315_"
-    button_text = "Follow Me"
+[[params.social]]
+name = "Twitter"
+class = "wechat"
+icon = "🐦"
+description = "Tech thoughts and daily updates"
+url = "https://x.com/m03315_"
+button_text = "Follow Me"
 
-  # Contact Information
-  [[params.contact]]
-    icon = "📧"
-    name = "email"
-    value = "me@m03315.top"
+# Contact Information
+[[params.contact]]
+icon = "📧"
+name = "email"
+value = "nolivo1@gmail.com"

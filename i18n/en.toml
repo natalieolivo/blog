@@ -3,12 +3,10 @@ other = "Dark mode"
 
 [home_headline]
 other = """
-I create
+I build
 production AI
 design systems and
-mobile apps
-and teach engineers
-to ship them."""
+mobile apps."""
 
 [home_summary]
 other = """
@@ -42,3 +40,27 @@ other = "Design Engineer"
 
 [opens_new_tab]
 other = "(opens in a new tab)"
+
+[apps_summary]
+other = "Summary"
+
+[apps_links]
+other = "Links"
+
+[apps_deep_dive]
+other = "code deep dive"
+
+[apps_repo]
+other = "repo"
+
+[apps_impact_figure]
+other = "Impact figure"
+
+[apps_impact]
+other = "Impact"
+
+[apps_last_updated]
+other = "Last updated"
+
+[apps_proof]
+other = "Proof"
