@@ -1,0 +1,23 @@
+---
+title: "Apps"
+layout: "apps"
+description: "Each app / project including this site makes use of the DESL system, a design system library built with Claude Code. Every app has a result, and each code deep dive describes the problem, the end to end architecture, any tradeoffs, evidence and what I would change or iterate on."
+apps:
+  - name: "Title Generator"
+    impactFigure: "axe-core WCAG 2.2 A and AA - 0 violations. 21 rules passed."
+    impact: "Built an app that creates headlines for video content, blog posts, instagram and tik tok titles."
+    lastUpdated: "12/10/26"
+    proof: "100/100 Live production site, Lighthouse 13.7 with default mobile settings, one run. Performance, best practices and SEO also scored 100. axe-core WCAG 2.2 A and AA - 0 violations. 21 rules passed. Run on the production HTML without the color-contrast rule."
+    deepDive: "/apps/title-generator/"
+    repo: "https://github.com/natalieolivo/title-generator-client"
+  - name: "NYT Global News + Athletic Acquisition Funnel"
+    impactFigure: "(+200% app conversion, +15% web starts) \"download the app\" registration step"
+    impact: "Led two growth features that moved core funnel metrics: a \"download the app\" registration step (+200% app conversion, +15% web starts) and Apple Pay and Google Pay express checkout for international shoppers (+6% completed checkouts)."
+    lastUpdated: "12/10/26"
+    deepDive: "/apps/nyt-funnels/"
+  - name: "Edu-Ai-Hub"
+    impactFigure: "launched 3 weeks ago, 40 users, 62% return rate for visits."
+    summary: "Built an app that aggreggates RSS feeds."
+    deepDive: "/apps/edu-ai-hub/"
+    repo: "https://github.com/natalieolivo/edu-ai-hub"
+---

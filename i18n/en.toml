@@ -42,3 +42,27 @@ other = "Design Engineer"
 
 [opens_new_tab]
 other = "(opens in a new tab)"
+
+[apps_summary]
+other = "Summary"
+
+[apps_links]
+other = "Links"
+
+[apps_deep_dive]
+other = "code deep dive"
+
+[apps_repo]
+other = "repo"
+
+[apps_impact_figure]
+other = "Impact figure"
+
+[apps_impact]
+other = "Impact"
+
+[apps_last_updated]
+other = "Last updated"
+
+[apps_proof]
+other = "Proof"
