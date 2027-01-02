@@ -1,0 +1,47 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(2.25rem, 12vw);
+  height: min(2.25rem, 12vw);
+  padding: 0;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+
+  svg {
+    width: min(1.15rem, 6vw);
+    height: min(1.15rem, 6vw);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+  }
+}
+
+.sun {
+  display: block;
+}
+
+.moon {
+  display: none;
+}
+
+:global([data-mantine-color-scheme='light']) {
+  .sun {
+    display: none;
+  }
+
+  .moon {
+    display: block;
+  }
+}
