@@ -1,0 +1,145 @@
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+}
+
+.inner {
+  max-width: max(1440px, 90rem);
+  margin: 0 auto;
+  padding: 0 clamp(20px, calc(25vw - 220px), 140px);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  column-gap: 24px;
+  min-height: 70px;
+
+  @mixin smaller-than $mantine-breakpoint-sm {
+    min-height: 77px;
+  }
+
+  @mixin smaller-than $mantine-breakpoint-md {
+    column-gap: 0.5rem;
+  }
+}
+
+.brand {
+  flex: none;
+  font-family: var(--font-orbitron), sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.5833;
+  letter-spacing: 0.15em;
+  color: var(--text-primary);
+  text-decoration: none;
+  text-transform: uppercase;
+
+  @mixin smaller-than $mantine-breakpoint-sm {
+    font-size: min(0.95rem, 4.75vw);
+    line-height: 2.5;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+}
+
+.nav {
+  margin-left: auto;
+
+  @mixin smaller-than $mantine-breakpoint-md {
+    margin-left: 0;
+  }
+}
+
+.desktopLinks,
+.mobileLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.desktopLinks {
+  display: flex;
+  gap: 0 2rem;
+  line-height: 1.625;
+  white-space: nowrap;
+
+  @mixin smaller-than $mantine-breakpoint-md {
+    display: none;
+  }
+}
+
+.mobileMenu {
+  display: none;
+
+  @mixin smaller-than $mantine-breakpoint-md {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - 100%);
+    overflow-y: auto;
+    background: var(--nav-mobile-bg);
+  }
+}
+
+.mobileLinks {
+  padding: 1rem 0;
+
+  li {
+    padding: 0.5rem 2rem;
+  }
+}
+
+.link {
+  position: relative;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: var(--transition);
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    transition: width 0.3s ease;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &[aria-current='page'] {
+    color: var(--primary-color);
+  }
+
+  &:hover::after,
+  &:focus-visible::after,
+  &[aria-current='page']::after {
+    width: 100%;
+  }
+
+  &[aria-current='page']:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 8px;
+  }
+}
+
+.actions {
+  display: flex;
+  flex: 0 1 clamp(36px, 25vw - 213px, 147px);
+  justify-content: flex-end;
+  align-items: center;
+
+  @mixin smaller-than $mantine-breakpoint-md {
+    flex: none;
+    gap: 6px;
+    margin-left: auto;
+  }
+}
